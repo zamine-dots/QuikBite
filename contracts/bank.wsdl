@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="QuickBiteDemoBank" targetNamespace="urn:quickbite:bank" xmlns:tns="urn:quickbite:bank"
+                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <wsdl:documentation>Requests require a WS-Security UsernameToken in the SOAP Header.</wsdl:documentation>
+  <wsdl:types>
+    <xs:schema targetNamespace="urn:quickbite:bank" elementFormDefault="qualified">
+      <xs:element name="Authorize">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+          <xs:element name="amountMillimes" type="xs:int"/>
+          <xs:element name="mode" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="AuthorizeResponse">
+        <xs:complexType><xs:sequence>
+          <xs:element name="status" type="xs:string"/>
+          <xs:element name="reference" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="Reverse">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+          <xs:element name="amountMillimes" type="xs:int"/>
+          <xs:element name="bankReference" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="ReverseResponse">
+        <xs:complexType><xs:sequence>
+          <xs:element name="reference" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="QuickBiteFault">
+        <xs:complexType><xs:sequence>
+          <xs:element name="code" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="AuthorizeMessage"><wsdl:part name="parameters" element="tns:Authorize"/></wsdl:message>
+  <wsdl:message name="AuthorizeResponseMessage"><wsdl:part name="parameters" element="tns:AuthorizeResponse"/></wsdl:message>
+  <wsdl:message name="ReverseMessage"><wsdl:part name="parameters" element="tns:Reverse"/></wsdl:message>
+  <wsdl:message name="ReverseResponseMessage"><wsdl:part name="parameters" element="tns:ReverseResponse"/></wsdl:message>
+  <wsdl:message name="QuickBiteFaultMessage"><wsdl:part name="parameters" element="tns:QuickBiteFault"/></wsdl:message>
+  <wsdl:portType name="QuickBiteDemoBankPortType">
+    <wsdl:operation name="Authorize">
+      <wsdl:input message="tns:AuthorizeMessage"/>
+      <wsdl:output message="tns:AuthorizeResponseMessage"/>
+      <wsdl:fault name="QuickBiteFault" message="tns:QuickBiteFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="Reverse">
+      <wsdl:input message="tns:ReverseMessage"/>
+      <wsdl:output message="tns:ReverseResponseMessage"/>
+      <wsdl:fault name="QuickBiteFault" message="tns:QuickBiteFaultMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="QuickBiteDemoBankBinding" type="tns:QuickBiteDemoBankPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="Authorize">
+      <soap:operation soapAction="urn:quickbite:bank#Authorize"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="QuickBiteFault"><soap:fault name="QuickBiteFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="Reverse">
+      <soap:operation soapAction="urn:quickbite:bank#Reverse"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="QuickBiteFault"><soap:fault name="QuickBiteFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="QuickBiteDemoBank">
+    <wsdl:port name="QuickBiteDemoBankPort" binding="tns:QuickBiteDemoBankBinding">
+      <soap:address location="__SERVICE_URL__"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
