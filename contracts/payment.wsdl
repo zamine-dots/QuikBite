@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="QuickBitePayment" targetNamespace="urn:quickbite:payment" xmlns:tns="urn:quickbite:payment"
+                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <wsdl:documentation>Requests require a WS-Security UsernameToken in the SOAP Header.</wsdl:documentation>
+  <wsdl:types>
+    <xs:schema targetNamespace="urn:quickbite:payment" elementFormDefault="qualified">
+      <xs:element name="Charge">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+          <xs:element name="amountMillimes" type="xs:int"/>
+          <xs:element name="mode" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="ChargeResponse">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+          <xs:element name="amountMillimes" type="xs:int"/>
+          <xs:element name="status" type="xs:string"/>
+          <xs:element name="bankReference" type="xs:string"/>
+          <xs:element name="invoiceNumber" type="xs:string"/>
+          <xs:element name="chargedAt" type="xs:string"/>
+          <xs:element name="refundReference" type="xs:string"/>
+          <xs:element name="refundedAt" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="GetInvoice">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="GetInvoiceResponse">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+          <xs:element name="amountMillimes" type="xs:int"/>
+          <xs:element name="status" type="xs:string"/>
+          <xs:element name="bankReference" type="xs:string"/>
+          <xs:element name="invoiceNumber" type="xs:string"/>
+          <xs:element name="chargedAt" type="xs:string"/>
+          <xs:element name="refundReference" type="xs:string"/>
+          <xs:element name="refundedAt" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="GetTransactions">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="GetTransactionsResponse">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+          <xs:element name="amountMillimes" type="xs:int"/>
+          <xs:element name="status" type="xs:string"/>
+          <xs:element name="bankReference" type="xs:string"/>
+          <xs:element name="invoiceNumber" type="xs:string"/>
+          <xs:element name="chargedAt" type="xs:string"/>
+          <xs:element name="refundReference" type="xs:string"/>
+          <xs:element name="refundedAt" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="Refund">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="RefundResponse">
+        <xs:complexType><xs:sequence>
+          <xs:element name="orderId" type="xs:string"/>
+          <xs:element name="amountMillimes" type="xs:int"/>
+          <xs:element name="status" type="xs:string"/>
+          <xs:element name="bankReference" type="xs:string"/>
+          <xs:element name="invoiceNumber" type="xs:string"/>
+          <xs:element name="chargedAt" type="xs:string"/>
+          <xs:element name="refundReference" type="xs:string"/>
+          <xs:element name="refundedAt" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+      <xs:element name="QuickBiteFault">
+        <xs:complexType><xs:sequence>
+          <xs:element name="code" type="xs:string"/>
+        </xs:sequence></xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="ChargeMessage"><wsdl:part name="parameters" element="tns:Charge"/></wsdl:message>
+  <wsdl:message name="ChargeResponseMessage"><wsdl:part name="parameters" element="tns:ChargeResponse"/></wsdl:message>
+  <wsdl:message name="GetInvoiceMessage"><wsdl:part name="parameters" element="tns:GetInvoice"/></wsdl:message>
+  <wsdl:message name="GetInvoiceResponseMessage"><wsdl:part name="parameters" element="tns:GetInvoiceResponse"/></wsdl:message>
+  <wsdl:message name="GetTransactionsMessage"><wsdl:part name="parameters" element="tns:GetTransactions"/></wsdl:message>
+  <wsdl:message name="GetTransactionsResponseMessage"><wsdl:part name="parameters" element="tns:GetTransactionsResponse"/></wsdl:message>
+  <wsdl:message name="RefundMessage"><wsdl:part name="parameters" element="tns:Refund"/></wsdl:message>
+  <wsdl:message name="RefundResponseMessage"><wsdl:part name="parameters" element="tns:RefundResponse"/></wsdl:message>
+  <wsdl:message name="QuickBiteFaultMessage"><wsdl:part name="parameters" element="tns:QuickBiteFault"/></wsdl:message>
+  <wsdl:portType name="QuickBitePaymentPortType">
+    <wsdl:operation name="Charge">
+      <wsdl:input message="tns:ChargeMessage"/>
+      <wsdl:output message="tns:ChargeResponseMessage"/>
+      <wsdl:fault name="QuickBiteFault" message="tns:QuickBiteFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoice">
+      <wsdl:input message="tns:GetInvoiceMessage"/>
+      <wsdl:output message="tns:GetInvoiceResponseMessage"/>
+      <wsdl:fault name="QuickBiteFault" message="tns:QuickBiteFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactions">
+      <wsdl:input message="tns:GetTransactionsMessage"/>
+      <wsdl:output message="tns:GetTransactionsResponseMessage"/>
+      <wsdl:fault name="QuickBiteFault" message="tns:QuickBiteFaultMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="Refund">
+      <wsdl:input message="tns:RefundMessage"/>
+      <wsdl:output message="tns:RefundResponseMessage"/>
+      <wsdl:fault name="QuickBiteFault" message="tns:QuickBiteFaultMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="QuickBitePaymentBinding" type="tns:QuickBitePaymentPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="Charge">
+      <soap:operation soapAction="urn:quickbite:payment#Charge"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="QuickBiteFault"><soap:fault name="QuickBiteFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetInvoice">
+      <soap:operation soapAction="urn:quickbite:payment#GetInvoice"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="QuickBiteFault"><soap:fault name="QuickBiteFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetTransactions">
+      <soap:operation soapAction="urn:quickbite:payment#GetTransactions"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="QuickBiteFault"><soap:fault name="QuickBiteFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="Refund">
+      <soap:operation soapAction="urn:quickbite:payment#Refund"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="QuickBiteFault"><soap:fault name="QuickBiteFault" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="QuickBitePayment">
+    <wsdl:port name="QuickBitePaymentPort" binding="tns:QuickBitePaymentBinding">
+      <soap:address location="__SERVICE_URL__"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
