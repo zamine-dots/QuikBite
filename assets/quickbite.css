@@ -1,0 +1,99 @@
+@font-face { font-family: 'DM Sans'; src: url('dm-sans.woff2') format('woff2'); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('instrument-serif.woff2') format('woff2'); font-display: swap; }
+
+:root {
+  --paper: #f7f6ee;
+  --white: #fffdf7;
+  --ink: #252e25;
+  --green: #183c2e;
+  --soft: #dce9c6;
+  --muted: #586559;
+  --line: #dfe3d7;
+  font: 16px/1.5 'DM Sans', Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+h1, h2, h3, p, dl { margin: 0; }
+h1 { font: 400 clamp(3rem, 7vw, 5.5rem)/.96 'Instrument Serif', Georgia, serif; color: var(--green); }
+h2 { font-size: 1.35rem; line-height: 1.15; letter-spacing: -.025em; }
+h3 { font-size: 1.12rem; line-height: 1.25; }
+p + p { margin-top: 7px; }
+a { color: var(--green); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; object-fit: cover; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid #b3562d; outline-offset: 3px; }
+.container { width: min(1130px, calc(100% - 70px)); margin-inline: auto; }
+main { flex: 1; padding-block: 29px 62px; }
+header, footer { background: var(--white); border-block-end: 1px solid var(--line); }
+.topbar, nav, .actions, .spread { display: flex; align-items: center; gap: 12px; }
+.topbar, .spread { justify-content: space-between; }
+.topbar { min-height: 68px; }
+nav { gap: clamp(12px, 2.4vw, 26px); }
+nav a { text-decoration: none; font-size: .9rem; font-weight: 680; }
+nav a:hover { text-decoration: underline; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-size: 1.45rem; font-weight: 870; letter-spacing: -.065em; text-decoration: none; }
+.brand span { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; background: #f48b56; font-size: 1.1rem; }
+footer { border-block-start: 1px solid var(--line); border-block-end: 0; padding: 19px 0; color: var(--muted); font-size: .86rem; }
+
+.hero { display: grid; grid-template-columns: .86fr 1fr; background: var(--green); border-radius: 19px; overflow: hidden; color: var(--white); }
+.hero > div { padding: clamp(22px, 4.4vw, 52px); }
+.hero p { font-size: .87rem; font-weight: 690; }
+.hero h1 { color: var(--white); margin: 9px 0 20px; }
+.hero h1 em { font-style: normal; color: var(--soft); }
+.hero img { width: 100%; height: 100%; max-height: 405px; object-position: center 55%; }
+.hero .button { background: var(--soft); color: var(--green); }
+#restaurants { margin-top: 36px; }
+#restaurants > h2 { margin-bottom: 14px; font: 400 clamp(2.4rem, 5vw, 3.5rem)/1 'Instrument Serif', Georgia, serif; }
+.restaurant-grid, .work-list, .checkout-grid, .detail-list { display: grid; gap: 14px; }
+.restaurant-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.restaurant.panel { padding: 0; overflow: hidden; }
+.restaurant img { width: 100%; height: 170px; background: var(--soft); }
+.restaurant > div { display: grid; gap: 8px; padding: 15px; justify-items: start; }
+.work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.checkout-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+.page-title { margin: 6px 0 22px; gap: 8px; }
+.back { display: inline-block; margin-bottom: 10px; font-weight: 670; font-size: .9rem; }
+.panel { background: var(--white); border: 1px solid var(--line); border-radius: 13px; padding: 18px; }
+.panel h2 { margin-bottom: 9px; }
+.muted { color: var(--muted); font-size: .88rem; }
+.badge { display: inline-block; color: var(--green); background: #e7ecd9; border-radius: 14px; padding: 5px 9px; font-weight: 720; font-size: .77rem; line-height: 1.3; }
+.work-order .actions { padding-top: 10px; }
+.availability { margin-top: 16px; }
+summary { padding: 8px 0; cursor: pointer; font-weight: 700; }
+.menu-line { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.menu-line:last-child { border-bottom: 0; }
+.menu-line strong { font-size: .91rem; }
+.actions { flex-wrap: wrap; gap: 7px; }
+label { display: grid; gap: 5px; margin-bottom: 11px; color: var(--green); font-size: .9rem; font-weight: 690; }
+label.quantity { margin: 0; width: 75px; flex-shrink: 0; }
+input, select { width: 100%; min-height: 38px; padding: 7px 9px; border: 1px solid #cad6c9; border-radius: 8px; background: var(--white); color: var(--ink); }
+.button, button { display: inline-block; padding: 8px 12px; border: 1px solid transparent; border-radius: 8px; font: 680 .89rem/1.4 'DM Sans', Arial, sans-serif; text-decoration: none; color: var(--white); background: var(--green); cursor: pointer; }
+.button:hover, button:hover { filter: brightness(.93); }
+.secondary { color: var(--green); border-color: #cdd8cd; background: var(--white); }
+.total-line { border-bottom: 1px solid var(--line); padding-block: 7px; }
+dl { display: grid; gap: 3px; margin-block: 12px; }
+dt { color: var(--muted); font-size: .82rem; font-weight: 700; }
+dd { margin: 0 0 5px; }
+code { font-size: .8rem; overflow-wrap: anywhere; }
+.receipt { max-width: 660px; }
+.timeline { padding: 0; list-style: none; margin: 0; }
+.timeline li { color: var(--muted); padding-block: 3px; }
+.timeline li::before { content: '○'; display: inline-block; width: 20px; }
+.timeline .reached { color: var(--green); font-weight: 690; }
+.timeline .reached::before { content: '●'; }
+progress { width: 100%; margin: 10px 0 4px; accent-color: var(--green); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 680px) {
+  .container { width: calc(100% - 28px); }
+  main { padding-block: 16px 35px; }
+  .topbar { align-items: start; flex-direction: column; justify-content: center; padding-block: 9px; gap: 7px; }
+  .hero, .restaurant-grid, .work-list, .checkout-grid { grid-template-columns: 1fr; }
+  .hero img { height: 162px; }
+  .restaurant img { height: 153px; }
+  .panel { padding: 14px; }
+  .spread { flex-wrap: wrap; gap: 5px; }
+}
