@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QuickBite · Java SOA code and presentation guide</title>
+<style>
+  @font-face { font-family: DM Sans; src: url('../assets/dm-sans.woff2'); font-weight: 100 1000; }
+  @font-face { font-family: Instrument Serif; src: url('../assets/instrument-serif.woff2'); font-weight: 400; }
+  @page { size: A4; margin: 0; }
+  :root { --green:#183c2e; --soft:#e7eddf; --orange:#b4502a; --muted:#535f54; --paper:#f7f6ee; --line:#dce1d4; }
+  * { box-sizing: border-box; }
+  html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { margin:0; counter-reset:page; color:#232d25; background:#dfe5da; font:10.5pt/1.45 'DM Sans', Arial, sans-serif; }
+  .page { counter-increment:page; width:210mm; height:297mm; margin:0 auto; padding:15mm 16mm 12mm;
+    background:#fffdf8; display:flex; flex-direction:column; position:relative; break-after:page; }
+  .page:last-child { break-after:auto; }
+  @media screen { .page { margin-block:12px; box-shadow:0 5px 22px #26382e26; } }
+  h1,h2,h3,p,li,figure { margin:0; }
+  h1,h2 { font-family:'Instrument Serif', Georgia, serif; font-weight:400; color:var(--green); line-height:1; }
+  h1 { font-size:65pt; }
+  h2 { font-size:36pt; margin:2.3mm 0 3mm; }
+  h3 { font-size:12pt; letter-spacing:-.014em; color:var(--green); margin:0 0 1.4mm; }
+  p + p { margin-top:2mm; }
+  a { color:var(--green); text-underline-offset:2px; }
+  .kicker { color:#6a4937; font-size:8.3pt; font-weight:820; text-transform:uppercase; letter-spacing:.12em; }
+  .lede { color:var(--muted); max-width:163mm; margin-bottom:4.5mm; font-size:11.3pt; }
+  .section { margin-top:4.9mm; break-inside:avoid; }
+  .small { font-size:9pt; color:var(--muted); }
+  .foot { display:flex; justify-content:space-between; gap:8mm; margin-top:auto; padding-top:2.5mm; border-top:1px solid var(--line); color:var(--muted); font-size:8.4pt; }
+  .foot::after { content:'QuickBite / ' counter(page,decimal-leading-zero); font-weight:740; }
+  .card,.callout { padding:3.5mm 4mm; border:1px solid var(--line); background:var(--paper); border-radius:2.8mm; }
+  .callout { background:var(--soft); border-color:#ccd9c8; }
+  .grid { display:grid; gap:3mm; grid-template-columns:1fr 1fr; }
+  .grid.three { grid-template-columns:repeat(3,1fr); }
+  .divider { height:1px; background:var(--line); margin:4mm 0; }
+  .cover { padding-top:19mm; }
+  .cover .kicker { font-size:9pt; }
+  .cover h1 { margin-top:6mm; letter-spacing:-.03em; }
+  .cover .subtitle { font-size:22pt; line-height:1.2; color:var(--green); font-weight:580; margin:2mm 0 2mm; }
+  .authors { color:var(--muted); font-weight:650; }
+  .cover-image { margin:7mm 0 5mm; height:73mm; display:grid; grid-template-columns:1fr 1fr; overflow:hidden; background:var(--green); color:#fffdf8; border-radius:4mm; }
+  .cover-image figcaption { display:flex; justify-content:center; flex-direction:column; padding:7mm; font-size:11pt; }
+  .cover-image .tagline { color:#deebc5; font:30pt/1 'Instrument Serif', Georgia, serif; margin-bottom:3mm; }
+  .cover-image img { height:73mm; width:100%; object-fit:cover; object-position:center 57%; }
+  .contents { display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; margin-top:3mm; }
+  .contents a { display:flex; justify-content:space-between; gap:2mm; color:var(--green); padding:2mm 0; border-bottom:1px solid var(--line); text-decoration:none; }
+  .contents b { font-size:8.8pt; font-weight:740; }
+  table { width:100%; border-collapse:collapse; font-size:9.4pt; line-height:1.35; }
+  th,td { text-align:left; vertical-align:top; padding:2.4mm 2.5mm; border-bottom:1px solid var(--line); }
+  th { font-weight:790; color:var(--green); background:var(--soft); }
+  th:first-child,td:first-child { padding-left:3mm; }
+  td strong { color:var(--green); }
+  ol.steps { list-style:none; padding:0; margin:0; counter-reset:step; }
+  .steps li { counter-increment:step; display:grid; grid-template-columns:6mm 1fr; gap:2.8mm; padding:2.3mm 0; border-bottom:1px solid var(--line); }
+  .steps li::before { content:counter(step); background:var(--soft); color:var(--green); height:5.8mm; width:5.8mm; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:9pt; }
+  .steps li:last-child { border-bottom:0; }
+  code,pre { font-family:'DejaVu Sans Mono', monospace; }
+  code { font-size:.88em; overflow-wrap:anywhere; }
+  pre { margin:2mm 0 0; padding:3mm 3.5mm; border-radius:2.5mm; white-space:pre-wrap; overflow-wrap:anywhere;
+    background:#edf0e8; color:#23382d; font-size:8.1pt; line-height:1.42; }
+  .terminal { background:#223e32; color:#f6f4ea; }
+  .diagram { display:grid; gap:2mm; padding:4mm; border:1px solid var(--line); border-radius:3mm; background:var(--paper); text-align:center; }
+  .diagram .node { padding:2mm; background:#fffdf8; border:1px solid #d0dbcd; border-radius:2mm; }
+  .diagram .gateway { background:var(--green); color:#fffdf8; }
+  .diagram .flow { color:#49654f; font-size:8.7pt; font-weight:720; }
+  .diagram .node strong { display:block; }
+  .diagram .node span { font-size:8.7pt; }
+  .row { display:grid; grid-template-columns:repeat(3,1fr); align-items:center; gap:2mm; }
+  .stem { display:grid; grid-template-columns:1fr 1fr; gap:2mm; }
+  .stem .node { text-align:left; }
+  .status-line { display:flex; align-items:center; justify-content:space-between; gap:1mm; margin:3mm 0 2mm; }
+  .status-line span { padding:1.4mm 2mm; border-radius:2mm; font-size:8.4pt; font-weight:780; background:#e4eddb; color:var(--green); text-align:center; }
+  .status-line b { color:#667c65; }
+  .note-list { padding:0 0 0 4.3mm; margin:0; }
+  .note-list li { padding-left:.8mm; margin:1.5mm 0; }
+  .file-list { display:grid; gap:0; margin:0; }
+  .file-list div { padding:2.1mm 0; border-bottom:1px solid var(--line); }
+  .file-list dt { margin:0 0 .4mm; color:var(--green); font-weight:770; }
+  .file-list dd { margin:0; }
+  .script { font-size:12pt; line-height:1.45; }
+  .question { margin:.2mm 0; padding:2.25mm 0; border-bottom:1px solid var(--line); }
+  .question h3 { margin-bottom:.7mm; }
+</style>
+</head>
+<body>
+<section class="page cover" id="cover">
+  <p class="kicker">Mini-project · Plain Java SOA</p>
+  <h1>QuickBite<span style="color:#b4502a">.</span></h1>
+  <p class="subtitle">Code and presentation guide</p>
+  <p class="authors">Koussay NEFZI · Amine ZOBAA</p>
+  <figure class="cover-image">
+    <figcaption><span class="tagline">Follow one food order.</span><span>Separate Java services take an order from the menu through payment, the kitchen and the courier.</span></figcaption>
+    <img src="../assets/hero.webp" alt="Bowl of vegetables and grains">
+  </figure>
+  <div class="grid three">
+    <div class="card"><h3>REST</h3><p>Read users, menus, orders and GPS updates over HTTP.</p></div>
+    <div class="card"><h3>SOAP</h3><p>Payment and the demo bank exchange XML under WSDL contracts.</p></div>
+    <div class="card"><h3>Plain Java</h3><p>A separate process and a named source package for each service.</p></div>
+  </div>
+  <div class="section"><h3>Contents</h3><nav class="contents" aria-label="Contents">
+    <a href="#start">Run the demo <b>02</b></a><a href="#architecture">SOA architecture <b>03</b></a>
+    <a href="#layout">Project and package layout <b>04</b></a><a href="#checkout">Follow one checkout <b>05</b></a>
+    <a href="#protocols">REST and SOAP contracts <b>06</b></a><a href="#delivery">Kitchen and courier <b>07</b></a>
+    <a href="#present">Present and verify <b>08</b></a>
+  </nav></div>
+  <footer class="foot"><span>QuickBite · Plain Java SOA</span></footer>
+</section>
+
+<section class="page" id="start">
+  <p class="kicker">Live demo</p>
+  <h2>Run QuickBite</h2>
+  <p class="lede">Use JDK 17 or newer. The Bash starter compiles the source with <code>javac</code> and starts each service in its own Java process.</p>
+  <pre class="terminal">cd ~/Projects/quickbite
+./run.sh</pre>
+  <p class="section">Once the service URLs appear in the terminal, open the gateway in a browser. <a href="http://127.0.0.1:8100">http://127.0.0.1:8100</a></p>
+  <div class="section"><h3>Demo with three tabs</h3><ol class="steps">
+    <li><div><strong>Customer, Amel.</strong> Open <strong>Bab El Medina</strong> from <strong>Restaurants</strong>. Set <strong>Chicken couscous</strong> to <code>1</code>. Enter <code>Avenue Habib Bourguiba, Tunis</code>. Choose <strong>Approve payment</strong> and select <strong>Place order</strong>.</div></li>
+    <li><div><strong>Owner, Sami.</strong> Open <strong>Kitchen</strong> in another tab. Click <strong>Start preparation</strong>, then <strong>Mark ready</strong>. The <strong>Manage menu availability</strong> link opens the Catalog service’s owner page.</div></li>
+    <li><div><strong>Courier, Youssef.</strong> Open <strong>Courier</strong> in a third tab. Click <strong>Pick up order</strong> and <strong>Send demo route</strong>. Watch the customer tab’s GPS and ETA change. When the courier page returns, select <strong>Mark delivered</strong>.</div></li>
+    <li><div><strong>Back to the customer.</strong> Select <strong>View invoice</strong> to show the total, invoice number and bank reference. Use <strong>Payment history</strong> to see the recorded outcome.</div></li>
+  </ol></div>
+  <div class="grid section">
+    <div class="card"><h3>Show a decline</h3><p>Choose <strong>Decline payment</strong> for a new order. The customer sees the decline and can open its payment history.</p></div>
+    <div class="card"><h3>Show a refund</h3><p>Choose <strong>Request refund</strong> on an approved order while it is still waiting for the kitchen.</p></div>
+  </div>
+  <div class="callout section"><h3>Stop or change the ports</h3><p><strong>Ctrl+C</strong> stops the starter and its services. <code>./run.sh 18100</code> starts the gateway on port 18100 and the other services on the next six ports. Each process keeps demo data in memory.</p></div>
+  <footer class="foot"><span>Run and demonstrate</span></footer>
+</section>
+
+<section class="page" id="architecture">
+  <p class="kicker">Service-oriented architecture</p>
+  <h2>One role per service</h2>
+  <p class="lede">The browser uses one gateway address. Each service listens on its own loopback port and owns its own collections.</p>
+  <figure class="diagram">
+    <div class="node"><strong>Browser and API clients</strong><span>Forms and REST requests</span></div>
+    <div class="flow">↓ HTTP</div>
+    <div class="node gateway"><strong>API Gateway · 8100</strong><span>Forwards requests according to the path</span></div>
+    <div class="flow">↓ Checkout goes to Order</div>
+    <div class="node"><strong>Order · 8103</strong><span>Calls Catalog, Payment, User and Delivery</span></div>
+    <div class="flow">Catalog and User over REST · Payment over SOAP · Delivery over REST</div>
+  </figure>
+  <table class="section"><thead><tr><th>Service</th><th>Port</th><th>Responsibility</th></tr></thead><tbody>
+    <tr><td><strong>Gateway</strong></td><td>8100</td><td>Routes browser and API requests. Serves images and styles.</td></tr>
+    <tr><td><strong>User</strong></td><td>8101</td><td>Owns demo profiles for the customer, owner and courier.</td></tr>
+    <tr><td><strong>Catalog</strong></td><td>8102</td><td>Owns restaurants, menus, availability and price quotes.</td></tr>
+    <tr><td><strong>Order</strong></td><td>8103</td><td>Owns order records and status. Coordinates checkout and retry.</td></tr>
+    <tr><td><strong>Payment</strong></td><td>8104</td><td>Owns charges, invoices and refunds. Calls Bank over SOAP.</td></tr>
+    <tr><td><strong>Delivery</strong></td><td>8105</td><td>Owns assignments, GPS positions and estimated arrival.</td></tr>
+    <tr><td><strong>Demo Bank</strong></td><td>8106</td><td>Simulates SOAP authorization and reversal.</td></tr>
+  </tbody></table>
+  <div class="callout section"><h3>Service ownership</h3><p>Order receives a quote through Catalog’s HTTP API and saves a copy. Payment and Delivery run in other Java processes, so Order calls their endpoints for the current payment or tracking information.</p></div>
+  <footer class="foot"><span>Ports and service boundaries</span></footer>
+</section>
+
+<section class="page" id="layout">
+  <p class="kicker">Source map</p>
+  <h2>Read the project layout</h2>
+  <p class="lede">The package follows the service name. The server class starts the process and maps URLs to handlers. Business rules live in the service class for that package.</p>
+  <pre>src/main/java/quickbite/
+  gateway/    GatewayServer.java
+  users/      UserServer.java
+  catalog/    CatalogServer.java, CatalogService.java, CatalogPages.java
+  orders/     OrderServer.java, OrderService.java, Order.java, OrderPages.java
+  payment/    PaymentServer.java, PaymentService.java
+  delivery/   DeliveryServer.java, DeliveryService.java
+  bank/       BankServer.java
+  contract/   MenuQuote.java, Tracking.java
+  soap/       Soap.java
+  shared/     HTTP, port, form, JSON and HTML helpers
+
+contracts/    HTTP.md, payment.wsdl, bank.wsdl
+assets/       Browser stylesheet, images and fonts
+run.sh        Compiles the source and starts the services</pre>
+  <div class="section"><h3>Open these files during the presentation</h3><dl class="file-list">
+    <div><dt><code>GatewayServer.destination</code></dt><dd>Shows how one browser URL can forward to different services.</dd></div>
+    <div><dt><code>OrderService.complete</code></dt><dd>Shows the SOAP charge, the User profile lookup and Delivery assignment.</dd></div>
+    <div><dt><code>PaymentService.charge</code></dt><dd>Shows the call to the demo bank and the saved payment decision.</dd></div>
+  </dl></div>
+  <div class="section"><h3>Run Catalog on its own</h3><pre class="terminal">mkdir -p build/classes
+find src/main/java -name '*.java' | sort &gt; build/sources.txt
+javac --release 17 -encoding UTF-8 -d build/classes @build/sources.txt
+java -Dquickbite.port=18100 -cp build/classes quickbite.catalog.CatalogServer</pre>
+  <p class="small" style="margin-top:1.5mm">This starts Catalog at <code>127.0.0.1:18102</code>. Its <code>/api/catalog/restaurants</code> endpoint returns the seeded menu.</p></div>
+  <footer class="foot"><span>Packages, entry points and individual startup</span></footer>
+</section>
+
+<section class="page" id="checkout">
+  <p class="kicker">Order orchestration</p>
+  <h2>Follow one checkout</h2>
+  <p class="lede">The browser submits a restaurant, dish quantities, delivery address, payment choice and hidden checkout ID.</p>
+  <ol class="steps">
+    <li><div><strong>Gateway → Order.</strong> The gateway forwards <code>POST /api/orders</code> to <code>OrderServer</code>. The server calls <code>OrderService.checkout</code>.</div></li>
+    <li><div><strong>Order → Catalog over REST.</strong> <code>POST /internal/quotes</code> checks availability and returns the current prices. Order saves the quote and a <code>CREATED</code> record.</div></li>
+    <li><div><strong>Order → Payment → Bank over SOAP.</strong> Order calls <code>Charge</code> with the quoted total. Payment calls <code>Authorize</code> on Bank and records the decision.</div></li>
+    <li><div><strong>Order → User → Delivery.</strong> Order loads the courier’s profile from User, then calls Delivery’s <code>POST /internal/deliveries</code> to assign the courier.</div></li>
+    <li><div><strong>Order confirms checkout.</strong> After approval and assignment, the order becomes <code>PAID</code>. The kitchen can start preparation.</div></li>
+  </ol>
+  <div class="grid section">
+    <div class="card"><h3>Price snapshots</h3><p>Prices are integers in Tunisian millimes. Two couscous at <code>19500</code> and one brik at <code>7500</code> cost <strong>46.500 TND</strong>. Order keeps the quoted prices on its record.</p></div>
+    <div class="card"><h3>One checkout ID</h3><p>The menu form supplies a UUID. The same cart and ID return the same order. A changed cart using that ID produces HTTP <code>409</code>.</p></div>
+  </div>
+  <div class="callout section"><h3>Retry a partial checkout</h3><p>If Delivery is unavailable after a successful charge, Order keeps the order in <code>CREATED</code>. When Delivery is back, use <strong>Retry checkout</strong> on the pending order. Payment returns the saved authorization for that order ID, so the retry can finish the assignment.</p></div>
+  <footer class="foot"><span>Quote, payment, courier assignment and retry</span></footer>
+</section>
+
+<section class="page" id="protocols">
+  <p class="kicker">HTTP and service contracts</p>
+  <h2>Read REST and SOAP requests</h2>
+  <p class="lede">The gateway exposes JSON reads and form submissions. Java callers use URL-encoded fields for small REST messages. Payment and Bank exchange XML.</p>
+  <table><thead><tr><th>Route or operation</th><th>Purpose</th></tr></thead><tbody>
+    <tr><td><code>GET /api/users</code></td><td>Read the demo profiles.</td></tr>
+    <tr><td><code>GET /api/catalog/restaurants</code></td><td>Read restaurants, menus and prices.</td></tr>
+    <tr><td><code>POST /api/orders</code></td><td>Place an order from the form fields.</td></tr>
+    <tr><td><code>GET /api/orders/ORDER_ID</code></td><td>Read one order and its latest tracking.</td></tr>
+    <tr><td>SOAP Payment</td><td><code>Charge</code>, <code>GetInvoice</code>, <code>GetTransactions</code>, <code>Refund</code>.</td></tr>
+    <tr><td>SOAP Bank</td><td><code>Authorize</code> and <code>Reverse</code>.</td></tr>
+  </tbody></table>
+  <div class="section"><h3>Try a REST request and open the two WSDLs</h3><pre class="terminal">BASE=http://127.0.0.1:8100
+curl -s "$BASE/api/catalog/restaurants"
+curl -s "$BASE/api/orders" -d restaurant=medina \
+  -d qty_couscous=1 -d 'address=Avenue Habib Bourguiba, Tunis'
+curl -s "$BASE/soap?wsdl"
+curl -s 'http://127.0.0.1:8106/soap?wsdl'</pre></div>
+  <div class="section"><h3>SOAP charge inside the Body</h3><pre>&lt;Charge xmlns="urn:quickbite:payment"&gt;
+  &lt;orderId&gt;6f567369-bf6f-41e0-9dca-ff55a88798e2&lt;/orderId&gt;
+  &lt;amountMillimes&gt;19500&lt;/amountMillimes&gt;
+  &lt;mode&gt;approve&lt;/mode&gt;
+&lt;/Charge&gt;</pre>
+    <p style="margin-top:2mm"><code>Soap.call</code> wraps these fields and adds a demo WS-Security UsernameToken. Payment opens the contract in <code>contracts/payment.wsdl</code> and the bank opens <code>contracts/bank.wsdl</code>.</p>
+  </div>
+  <div class="callout section"><h3>SOAP Fault</h3><p>A declined bank decision becomes a Payment fault with code <code>PAYMENT_DECLINED</code>. Order catches that fault and stores <code>PAYMENT_FAILED</code>.</p></div>
+  <footer class="foot"><span>REST routes, WSDLs and a SOAP message</span></footer>
+</section>
+
+<section class="page" id="delivery">
+  <p class="kicker">Kitchen and courier handoff</p>
+  <h2>Move and track an order</h2>
+  <p class="lede"><code>OrderService.move</code> checks the current status and the role for each update. A customer can refund a paid order before preparation.</p>
+  <table><thead><tr><th>Current state</th><th>Who acts</th><th>Next state</th></tr></thead><tbody>
+    <tr><td><code>CREATED</code></td><td>Checkout runs</td><td><code>PAID</code> or <code>PAYMENT_FAILED</code></td></tr>
+    <tr><td><code>PAID</code></td><td>Owner starts preparation</td><td><code>IN_PREPARATION</code></td></tr>
+    <tr><td><code>PAID</code></td><td>Customer requests refund</td><td><code>REFUNDED</code></td></tr>
+    <tr><td><code>IN_PREPARATION</code></td><td>Owner marks food ready</td><td><code>READY</code></td></tr>
+    <tr><td><code>READY</code></td><td>Courier picks up order</td><td><code>OUT_FOR_DELIVERY</code></td></tr>
+    <tr><td><code>OUT_FOR_DELIVERY</code></td><td>Courier marks delivered</td><td><code>DELIVERED</code></td></tr>
+  </tbody></table>
+  <div class="section"><h3>How the GPS demo works</h3><ol class="steps">
+    <li><div>Pickup opens tracking in Delivery. The courier page asks Order to start the route, and Order calls Delivery over HTTP.</div></li>
+    <li><div><code>DeliveryService.drive</code> records six sample points about 850 milliseconds apart. The latest point has coordinates, a sample number and an ETA.</div></li>
+    <li><div>The customer page reloads every two seconds. Order asks Delivery for its latest point and puts it on the page. At the sample destination the ETA is zero.</div></li>
+  </ol></div>
+  <div class="grid section">
+    <div class="card"><h3>Send a position over REST</h3><p><code>POST /api/deliveries/ORDER_ID/position</code> accepts <code>courierId</code>, <code>latitude</code> and <code>longitude</code>. The demo courier ID is <code>youssef</code>.</p></div>
+    <div class="card"><h3>Read the latest position</h3><p><code>GET /api/deliveries/ORDER_ID</code> returns the latest sample. ETA uses straight-line distance and an assumed courier speed of 20 km/h.</p></div>
+  </div>
+  <div class="callout section"><h3>Delivery interface</h3><p>The original presentation lists gRPC for frequent GPS updates. The JDK-only demo sends and reads positions through REST on the separate Delivery process.</p></div>
+  <footer class="foot"><span>Status rules, REST GPS and ETA</span></footer>
+</section>
+
+<section class="page" id="present">
+  <p class="kicker">Presentation and verification</p>
+  <h2>Explain QuickBite aloud</h2>
+  <div class="card section script">
+    <p>“QuickBite has a gateway and six services, each in its own Java process. The customer uses the gateway. Order asks Catalog for prices, calls Payment over SOAP and assigns a courier through Delivery.”</p>
+    <p>“Payment talks to the simulated bank using a second SOAP contract. After the kitchen prepares the order, the courier sends GPS points. The customer page reads the latest point from Delivery. The order ID lets a checkout retry use the payment that was already recorded.”</p>
+  </div>
+  <div class="section"><h3>Likely questions</h3>
+    <div class="question"><h3>How can you show these are separate services?</h3><p>Show the ports in the startup log. Open the Catalog API directly on port 8102. Each service has a <code>main</code> method and its own memory.</p></div>
+    <div class="question"><h3>Where is the SOAP contract?</h3><p>Open <code>/soap?wsdl</code> through the gateway or on the Payment port. Open the Bank WSDL on port 8106 and point to <code>Authorize</code> and <code>Reverse</code>.</p></div>
+    <div class="question"><h3>Where does the data go?</h3><p>Each process owns its own lists and maps for the demo. Service calls go over HTTP. Restarting a process clears its in-memory data.</p></div>
+  </div>
+  <div class="section"><h3>Check the running demo</h3><pre class="terminal">curl -fsS http://127.0.0.1:8100/health
+curl -fsS http://127.0.0.1:8105/health</pre><p style="margin-top:2mm">A healthy response includes the service name. If a page fails to load, check the terminal for that service’s startup line. The blueprint records the browser, API and recovery checks.</p></div>
+  <div class="section"><h3>Project references</h3><p><code>README.md</code> contains the commands. <code>contracts/HTTP.md</code> lists the calls. The original project idea comes from <em>Presentation Sheet — QuickBite</em> by Koussay NEFZI and Amine ZOBAA.</p></div>
+  <footer class="foot"><span>Presentation script and troubleshooting</span></footer>
+</section>
+</body>
+</html>
